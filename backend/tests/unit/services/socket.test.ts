@@ -127,7 +127,7 @@ describe('Socket.IO', () => {
       connectionHandler(mockSocket);
 
       // Find the group:join handler
-      const joinHandler = socketOn.mock.calls.find((c: [string, Function]) => c[0] === 'group:join')?.[1];
+      const joinHandler = socketOn.mock.calls.find((c: [string, (...args: unknown[]) => unknown]) => c[0] === 'group:join')?.[1];
       expect(joinHandler).toBeDefined();
       await joinHandler({ groupId: 'group-1' });
       expect(socketJoin).toHaveBeenCalledWith('group:group-1');
@@ -145,7 +145,7 @@ describe('Socket.IO', () => {
       };
       connectionHandler(mockSocket);
 
-      const leaveHandler = socketOn.mock.calls.find((c: [string, Function]) => c[0] === 'group:leave')?.[1];
+      const leaveHandler = socketOn.mock.calls.find((c: [string, (...args: unknown[]) => unknown]) => c[0] === 'group:leave')?.[1];
       expect(leaveHandler).toBeDefined();
       leaveHandler({ groupId: 'group-1' });
       expect(socketLeave).toHaveBeenCalledWith('group:group-1');
@@ -162,7 +162,7 @@ describe('Socket.IO', () => {
       };
       connectionHandler(mockSocket);
 
-      const disconnectHandler = socketOn.mock.calls.find((c: [string, Function]) => c[0] === 'disconnect')?.[1];
+      const disconnectHandler = socketOn.mock.calls.find((c: [string, (...args: unknown[]) => unknown]) => c[0] === 'disconnect')?.[1];
       expect(disconnectHandler).toBeDefined();
       disconnectHandler(); // should not throw
     });
